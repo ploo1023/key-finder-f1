@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KEY FINDER</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #10101a;
+  color: white;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.container {
+  width: 100%;
+  max-width: 520px;
+  background: #1c1b2b;
+  padding: 35px 25px;
+  border-radius: 24px;
+  border: 1px solid #38334e;
+  text-align: center;
+}
+
+.logo {
+  font-size: 32px;
+  font-weight: bold;
+  color: #a78bfa;
+  letter-spacing: 3px;
+}
+
+.subtitle {
+  color: #aaa5bd;
+  margin: 15px 0 30px;
+}
+
+input {
+  width: 100%;
+  padding: 17px;
+  border-radius: 12px;
+  border: 1px solid #49435e;
+  background: #11111d;
+  color: white;
+  font-size: 15px;
+  outline: none;
+}
+
+button {
+  width: 100%;
+  margin-top: 15px;
+  padding: 17px;
+  border: none;
+  border-radius: 12px;
+  background: #8b5cf6;
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:active {
+  opacity: 0.8;
+}
+
+.result {
+  display: none;
+  margin-top: 25px;
+  padding: 20px;
+  border-radius: 15px;
+  background: #29263e;
+}
+
+.result h2 {
+  color: #c4b5fd;
+}
+
+.notice {
+  margin-top: 25px;
+  color: #858099;
+  font-size: 12px;
+  line-height: 1.7;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="logo">KEY FINDER</div>
+
+  <p class="subtitle">
+    YouTube 음악의 Key와 BPM을 분석하세요.
+  </p>
+
+  <input
+    id="youtubeUrl"
+    type="url"
+    placeholder="YouTube 링크를 입력하세요."
+  >
+
+  <button onclick="analyze()">
+    음악 분석하기
+  </button>
+
+  <div class="result" id="result">
+    <h2>링크 확인 완료!</h2>
+    <p id="message"></p>
+  </div>
+
+  <div class="notice">
+    MUSIC KEY ANALYZER<br>
+    음악의 조성과 빠르기를 분석하는 서비스
+  </div>
+
+</div>
+
+<script>
+function analyze() {
+
+  const url = document.getElementById("youtubeUrl").value.trim();
+
+  const result = document.getElementById("result");
+  const message = document.getElementById("message");
+
+  const pattern = /^(https?:\/\/)?(www\.)?(youtube\.com\/(watch\?v=|shorts\/)|youtu\.be\/)[a-zA-Z0-9_-]{11}/;
+
+  if (!pattern.test(url)) {
+    alert("올바른 YouTube 링크를 입력해주세요!");
+    return;
+  }
+
+  result.style.display = "block";
+
+  message.textContent =
+    "유튜브 링크를 확인했어요. 실제 음악 Key 분석 기능은 다음 단계에서 연결할 예정입니다.";
+}
+</script>
+
+</body>
+</html>
